@@ -1,0 +1,163 @@
+{
+  "projectName": "audio_director_ui",
+  "projectPath": "dev/audio_director_ui",
+  "appPurpose": "starter shell only",
+  "appType": "SPA + API",
+  "services": [
+    {
+      "serviceId": "audio_director_ui",
+      "serviceName": "Audio Director UI",
+      "type": "frontend",
+      "framework": "React",
+      "language": "TypeScript"
+    },
+    {
+      "serviceId": "audio_director_service",
+      "serviceName": "Audio Director Service",
+      "type": "backend",
+      "framework": "Axum",
+      "language": "Rust"
+    }
+  ],
+  "dataStores": [
+    "PostgreSQL"
+  ],
+  "auth": "No",
+  "questions": [
+    {
+      "id": "frontend-language",
+      "serviceId": "audio_director_ui",
+      "header": "Frontend language",
+      "question": "Which language should the frontend use?",
+      "multiSelect": false,
+      "recommendedChoice": "TypeScript",
+      "answer": "TypeScript",
+      "status": "confirmed",
+      "rationale": "The user explicitly requested React and TypeScript, and the repository architecture specifies TypeScript for the frontend.",
+      "options": [
+        {
+          "label": "TypeScript",
+          "description": "Type-safe React application."
+        },
+        {
+          "label": "JavaScript",
+          "description": "React application without TypeScript."
+        }
+      ],
+      "allowFreeformInput": false
+    },
+    {
+      "id": "frontend-framework",
+      "serviceId": "audio_director_ui",
+      "header": "Frontend framework",
+      "question": "Which frontend framework should the UI use?",
+      "multiSelect": false,
+      "recommendedChoice": "React",
+      "answer": "React",
+      "status": "confirmed",
+      "rationale": "The user explicitly requested React and the software architecture identifies React for the frontend.",
+      "options": [
+        {
+          "label": "React",
+          "description": "Component-based single-page application framework."
+        }
+      ],
+      "allowFreeformInput": true
+    },
+    {
+      "id": "frontend-features",
+      "serviceId": "audio_director_ui",
+      "header": "UI scope",
+      "question": "What functionality should the initial UI include?",
+      "multiSelect": false,
+      "recommendedChoice": "Minimal React and TypeScript starter shell",
+      "answer": "Minimal React and TypeScript starter shell",
+      "status": "confirmed",
+      "rationale": "The user confirmed that appPurpose is starter shell only."
+    },
+    {
+      "id": "backend-language",
+      "serviceId": "audio_director_service",
+      "header": "Backend language",
+      "question": "Which language does the existing backend use?",
+      "multiSelect": false,
+      "recommendedChoice": "Rust",
+      "answer": "Rust",
+      "status": "confirmed",
+      "rationale": "The existing audio_director_service implementation uses Rust.",
+      "options": [
+        {
+          "label": "Rust",
+          "description": "Existing backend implementation language."
+        }
+      ],
+      "allowFreeformInput": false
+    },
+    {
+      "id": "backend-framework",
+      "serviceId": "audio_director_service",
+      "header": "Backend framework",
+      "question": "Which backend framework does the existing API use?",
+      "multiSelect": false,
+      "recommendedChoice": "Axum",
+      "answer": "Axum",
+      "status": "confirmed",
+      "rationale": "Axum is the existing custom framework used by audio_director_service.",
+      "options": [
+        {
+          "label": "Azure Functions",
+          "description": "Serverless Azure Functions implementation."
+        }
+      ],
+      "allowFreeformInput": true
+    },
+    {
+      "id": "data-stores",
+      "header": "Data storage",
+      "question": "Which data stores should the application use?",
+      "multiSelect": true,
+      "recommendedChoice": [
+        "PostgreSQL",
+        "No datastore required"
+      ],
+      "answer": [
+        "PostgreSQL"
+      ],
+      "status": "confirmed",
+      "rationale": "PostgreSQL is supported by the existing backend; the UI itself needs no separate datastore.",
+      "options": [
+        {
+          "label": "PostgreSQL",
+          "description": "Use PostgreSQL for persisted domain data."
+        },
+        {
+          "label": "No datastore required",
+          "description": "Do not provision an application datastore.",
+          "exclusive": true
+        }
+      ],
+      "allowFreeformInput": false
+    },
+    {
+      "id": "auth",
+      "header": "Authentication",
+      "question": "Do application users need to sign in to use API features?",
+      "multiSelect": false,
+      "recommendedChoice": "No",
+      "answer": "No",
+      "status": "confirmed",
+      "rationale": "No authentication requirement appears in the repository specifications.",
+      "options": [
+        {
+          "label": "Yes",
+          "description": "Require users to sign in."
+        },
+        {
+          "label": "No",
+          "description": "Do not require application sign-in."
+        }
+      ],
+      "allowFreeformInput": false
+    }
+  ]
+}
